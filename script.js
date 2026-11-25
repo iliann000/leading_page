@@ -51,12 +51,17 @@
       button.target = '_blank';
       button.rel = 'noopener noreferrer';
     }
-    status.textContent = 'Escanea el QR o presiona el botón para descargar.';
+if (status) {
+  status.textContent = 'Escanea el QR o presiona el botón para descargar.';
+}
     try {
       makeQr(url);
     } catch (error) {
       console.error('No se pudo generar el QR', error);
-      status.textContent = 'Descarga disponible por el botón. No se pudo generar el QR.';
+if (status) {
+  status.textContent =   'Descarga disponible por el botón. No se pudo generar el QR.';
+
+}
     }
   }
 
