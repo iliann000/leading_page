@@ -1,9 +1,0 @@
-Cuando hayas generado tu APK de Flutter:
-1. Renómbralo exactamente: utsh_informa.apk
-2. Cópialo a esta carpeta descargas/.
-3. Vuelve a subir la landing completa al hosting.
-
-La web detectará automáticamente el APK y activará el QR y el botón.
-
-Otra opción: en config.js coloca APK_URL con el enlace público HTTPS de un APK alojado en otro servicio.
-Si tu plan gratuito no acepta archivos APK grandes, utiliza esta segunda opción.
