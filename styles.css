@@ -1,0 +1,933 @@
+/* UTSH INFORMA — Foto original visible como fondo, sin filtro oscuro encima. */
+:root {
+  color-scheme: dark;
+  --forest: #052d24;
+  --forest-deep: #06271e;
+  --lime: #d9fb8b;
+  --white: #ffffff;
+  --muted: #e7f6ed;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #064c32;
+  color: var(--white);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.campus-bg,
+.color-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.campus-bg {
+  z-index: 0;
+  /* La foto que enviaste se muestra directamente, sin desenfoque. */
+  background: url('assets/portada_utsh.png') center center / cover no-repeat;
+}
+
+.color-overlay {
+  z-index: 1;
+  /* Sombreado mínimo para conservar las caras y los colores de la foto. */
+  background: linear-gradient(0deg, rgba(0, 27, 17, .34), transparent 23%, transparent 80%, rgba(0, 27, 17, .13));
+}
+
+.page-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 22px clamp(18px, 3vw, 50px) 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(5, 40, 29, .77);
+  border: 1px solid rgba(255, 255, 255, .25);
+  padding: 9px 14px 9px 9px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 7px 25px #031b1940;
+}
+
+.identity-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: rgba(216, 255, 162, .12);
+  border-radius: 13px;
+}
+
+.identity-icon svg {
+  width: 31px;
+  height: 31px;
+  stroke: var(--lime);
+}
+
+.identity-name {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  line-height: 1.12;
+}
+
+.identity-name strong {
+  font-size: 18px;
+  letter-spacing: .08em;
+}
+
+.identity-period {
+  color: var(--lime)
+}
+
+.header-right {
+  padding: 12px 17px;
+  border-radius: 14px;
+  background: rgba(3, 31, 21, .69);
+  border: 1px solid rgba(255, 255, 255, .21);
+  backdrop-filter: blur(12px);
+  text-align: right;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.header-line {
+  display: none;
+}
+
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(285px, .98fr) minmax(230px, .86fr) minmax(315px, .92fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 25px);
+  padding: 20px 0;
+}
+
+.hero-content {
+  grid-column: 1;
+  max-width: 420px;
+  background: rgba(3, 40, 29, .81);
+  padding: clamp(24px, 2.6vw, 38px);
+  border: 1px solid rgba(231, 255, 222, .28);
+  border-radius: 26px;
+  backdrop-filter: blur(9px);
+  box-shadow: 0 17px 50px #001e1835;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--lime);
+  font-size: 10px;
+  letter-spacing: .13em;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.eyebrow-line {
+  height: 1px;
+  width: 21px;
+  flex: 0 0 21px;
+  background: var(--lime);
+}
+
+h1 {
+  font-size: clamp(45px, 4vw, 74px);
+  line-height: 1.03;
+  letter-spacing: -.075em;
+  margin: 20px 0;
+  font-weight: 850;
+  text-shadow: 0 4px 14px #001e171c;
+}
+
+.title-accent {
+  color: var(--lime);
+}
+
+.title-dot {
+  color: #aaf2b6;
+}
+
+.intro {
+  font-size: clamp(13px, 1vw, 16px);
+  color: #e4f7e6;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.intro strong {
+  color: white;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 23px 0 0;
+}
+
+.features>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 100px;
+  background: rgba(229, 255, 228, .13);
+  border: 1px solid rgba(233, 255, 228, .28);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.features>span>span {
+  color: var(--lime);
+  font-size: 14px;
+}
+
+.app-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  color: #d3f0de;
+  margin-top: 21px;
+}
+
+.app-pill-dot {
+  height: 7px;
+  width: 7px;
+  background: #cafa83;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #cafa8330;
+}
+
+.download-panel {
+  grid-column: 3;
+  background: rgba(252, 255, 252, .96);
+  color: #174733;
+  border: 1px solid #ffffffd9;
+  border-radius: 27px;
+  padding: clamp(20px, 2.4vw, 35px);
+  box-shadow: 0 22px 60px #001c1550;
+  max-width: 455px;
+  justify-self: end;
+  position: relative;
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ddf4e0;
+  border-radius: 99px;
+  padding: 8px 12px;
+  color: #146340;
+  font-weight: 850;
+  letter-spacing: .08em;
+  font-size: 10px;
+}
+
+.platform-badge span {
+  font-size: 8px;
+}
+
+.panel-arrow {
+  color: #338d68;
+  font-size: 25px;
+}
+
+h2 {
+  font-size: clamp(30px, 2.8vw, 44px);
+  letter-spacing: -.055em;
+  line-height: 1.06;
+  margin: 20px 0 10px;
+}
+
+h2 em {
+  color: #15966b;
+  font-style: normal;
+}
+
+.panel-description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5b7466;
+  margin: 0;
+}
+
+.qr-zone {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 13px;
+  background: #eaf7ed;
+  border: 1px solid #cee7d4;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+
+.qr-frame {
+  height: 124px;
+  width: 124px;
+  flex: 0 0 124px;
+  background: white;
+  border: 1px solid #e2eae2;
+  border-radius: 11px;
+  padding: 6px;
+}
+
+.qr-code,
+.qr-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-code {
+  display: none;
+}
+
+.qr-code svg {
+  height: 100%;
+  width: 100%;
+  shape-rendering: crispEdges;
+}
+
+.qr-placeholder {
+  flex-direction: column;
+  color: #528468;
+  font-size: 9px;
+  gap: 2px;
+  font-weight: 750;
+}
+
+.qr-placeholder svg {
+  height: 61px;
+  width: 61px;
+}
+
+.qr-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qr-number {
+  font-size: 10px;
+  letter-spacing: .08em;
+  color: #238462;
+  font-weight: 850;
+}
+
+.qr-side strong {
+  font-size: 20px;
+  line-height: 1.11;
+  letter-spacing: -.045em;
+}
+
+.qr-side>span:last-child {
+  font-size: 10px;
+  color: #618173;
+}
+
+.download-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #08754f;
+  color: white;
+  text-decoration: none;
+  height: 51px;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 760;
+}
+
+.download-button:not(.is-disabled):hover {
+  background: #056541;
+}
+
+.download-button.is-disabled {
+  background: #86a397;
+  cursor: not-allowed;
+}
+
+.download-status {
+  font-size: 10px;
+  min-height: 13px;
+  color: #648174;
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.credits {
+  width: min(1100px, 100%);
+  background: rgba(3, 37, 27, .88);
+  border: 1px solid rgba(229, 255, 214, .39);
+  box-shadow: 0 13px 45px #00140c45;
+  border-radius: 21px;
+  padding: 17px 25px;
+  text-align: center;
+  backdrop-filter: blur(9px);
+}
+
+.credits-label {
+  display: block;
+  color: var(--lime);
+  font-size: 12px;
+  letter-spacing: .16em;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.team-names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 40px);
+  flex-wrap: wrap;
+}
+
+.team-names strong {
+  font-size: clamp(16px, 1.25vw, 21px);
+  color: #fff;
+  letter-spacing: -.018em;
+  line-height: 1.4;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 1060px) and (min-width: 711px) {
+  .hero {
+    grid-template-columns: minmax(255px, 1fr) minmax(60px, .35fr) minmax(310px, 1fr);
+  }
+
+  .hero-content {
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 46px;
+  }
+
+  .features>span {
+    padding: 7px 9px;
+  }
+
+  .download-panel {
+    padding: 20px;
+  }
+
+  .qr-frame {
+    width: 105px;
+    height: 105px;
+    flex-basis: 105px;
+  }
+
+  .qr-side strong {
+    font-size: 17px;
+  }
+}
+
+@media (max-width:710px) {
+
+  /* En el teléfono mostramos la misma imagen original con su encuadre completo arriba,
+    y la mantenemos como fondo continuo en la parte inferior. */
+  .campus-bg {
+    position: absolute;
+    background-size: 100% auto;
+    background-position: center top;
+    background-color: #0c6745;
+  }
+
+  .color-overlay {
+    position: absolute;
+    background: linear-gradient(180deg, rgba(0, 21, 12, .09) 0%, rgba(0, 25, 17, .08) 21%, rgba(3, 48, 33, .97) 32%, #063b2b 100%);
+  }
+
+  .page-shell {
+    padding: 13px 14px 18px;
+    min-height: 100dvh;
+  }
+
+  .site-header {
+    min-height: 46px;
+    gap: 6px;
+  }
+
+  .identity {
+    gap: 7px;
+    padding: 6px 9px 6px 6px;
+    border-radius: 12px;
+  }
+
+  .identity-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+  }
+
+  .identity-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .identity-name {
+    font-size: 9px;
+  }
+
+  .identity-name strong {
+    font-size: 13px;
+  }
+
+  .header-right {
+    font-size: 9px;
+    padding: 7px 10px;
+    border-radius: 10px;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    justify-content: flex-start;
+    align-items: stretch;
+    margin-top: clamp(143px, 43vw, 240px);
+  }
+
+  .hero-content {
+    max-width: none;
+    padding: 17px 18px 14px;
+    border-radius: 20px;
+    background: rgba(3, 40, 28, .78);
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    line-height: 1.2;
+  }
+
+  .eyebrow-line {
+    width: 15px;
+    flex-basis: 15px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 9vw, 51px);
+    margin: 8px 0;
+    line-height: .98;
+  }
+
+  h1 br {
+    display: none;
+  }
+
+  .intro {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .features {
+    margin-top: 11px;
+    gap: 5px;
+  }
+
+  .features>span {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+
+  .features>span>span {
+    font-size: 10px;
+  }
+
+  .app-pill {
+    display: none;
+  }
+
+  .download-panel {
+    width: 100%;
+    max-width: none;
+    align-self: center;
+    border-radius: 20px;
+    padding: 15px 17px;
+  }
+
+  h2 {
+    font-size: 26px;
+    margin: 7px 0 5px;
+  }
+
+  .panel-description {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .qr-zone {
+    gap: 12px;
+    padding: 8px;
+    margin: 11px 0;
+  }
+
+  .qr-frame {
+    width: 94px;
+    height: 94px;
+    flex-basis: 94px;
+  }
+
+  .qr-placeholder svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .qr-placeholder {
+    font-size: 8px;
+  }
+
+  .qr-side strong {
+    font-size: 16px;
+  }
+
+  .qr-side>span:last-child {
+    font-size: 9px;
+  }
+
+  .download-button {
+    height: 42px;
+    font-size: 13px;
+  }
+
+  .download-status {
+    font-size: 9px;
+    margin: 8px 0 0;
+  }
+
+  .site-footer {
+    padding-top: 12px;
+  }
+
+  .credits {
+    padding: 12px 14px;
+    border-radius: 17px;
+  }
+
+  .credits-label {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+
+  .team-names {
+    gap: 5px 15px;
+  }
+
+  .team-names strong {
+    font-size: clamp(13px, 3.5vw, 17px);
+    white-space: normal;
+  }
+}
+
+@media (max-width:390px) {
+  .hero {
+    margin-top: 41vw;
+  }
+
+  .hero-content {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+
+  .features>span {
+    padding: 5px 7px;
+  }
+
+  .credits {
+    padding: 9px 12px;
+  }
+
+  .team-names strong {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Dos tarjetas: equipo y logotipo UTSH a la izquierda; QR a la derecha. */
+.hero-content {
+  max-width: 490px;
+}
+
+.university-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 13px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(233, 255, 228, .23);
+}
+
+.university-brand img {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(125px, 11vw, 165px);
+  height: auto;
+  object-fit: contain;
+}
+
+.university-brand span {
+  color: #e6f8e5;
+  font-weight: 750;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.team-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(233, 255, 228, .25);
+}
+
+.team-title {
+  font-size: 17px;
+  letter-spacing: .015em;
+  margin: 0 0 11px;
+  color: var(--lime);
+  font-weight: 850;
+}
+
+.team-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 15px;
+  text-align: left;
+}
+
+.team-names strong {
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.23;
+  font-weight: 850;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.site-footer {
+  display: none;
+}
+
+@media (max-width: 1100px) and (min-width: 711px) {
+  .university-brand {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .team-names {
+    gap: 9px;
+  }
+
+  .team-names strong {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 710px) {
+  .hero {
+    margin-top: clamp(128px, 40vw, 225px);
+  }
+
+  .university-brand {
+    margin-bottom: 10px;
+    padding-bottom: 9px;
+    gap: 10px;
+  }
+
+  .university-brand img {
+    width: 124px;
+  }
+
+  .university-brand span {
+    font-size: 8px;
+  }
+
+  .team-section {
+    margin-top: 13px;
+    padding-top: 10px;
+  }
+
+  .team-title {
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+
+  .team-names {
+    gap: 8px 10px;
+  }
+
+  .team-names strong {
+    font-size: clamp(15px, 4.2vw, 19px);
+  }
+}
+
+@media (max-width: 390px) {
+  .hero {
+    margin-top: 39vw;
+  }
+
+  .university-brand img {
+    width: 110px;
+  }
+
+  .team-names strong {
+    font-size: 15px;
+  }
+}
+
+
+/* Ajustes solicitados: logo UTSH original, nombre de la app y descarga directa. */
+.identity-icon {
+  overflow: hidden;
+  background: #ffffff;
+  padding: 2px;
+}
+
+.identity-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.university-brand img {
+  width: clamp(90px, 9vw, 116px);
+  height: clamp(90px, 9vw, 116px);
+  flex: 0 0 auto;
+  object-fit: contain;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .36);
+}
+
+.university-brand span {
+  font-size: clamp(10px, .79vw, 12px);
+  line-height: 1.45;
+}
+
+#hero-title {
+  font-size: clamp(48px, 4.5vw, 74px);
+  letter-spacing: -.055em;
+}
+
+#download-heading {
+  font-size: clamp(31px, 2.7vw, 43px);
+}
+
+.qr-side strong {
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+
+@media (max-width: 1060px) and (min-width: 711px) {
+  .university-brand img {
+    width: 85px;
+    height: 85px;
+  }
+
+  #hero-title {
+    font-size: 51px;
+  }
+}
+
+@media (max-width: 710px) {
+  .university-brand img {
+    width: 71px;
+    height: 71px;
+    border-radius: 10px;
+  }
+
+  .university-brand span {
+    font-size: 9px;
+  }
+
+  #hero-title {
+    font-size: clamp(43px, 10vw, 53px);
+  }
+
+  #download-heading {
+    font-size: 27px;
+  }
+
+  .qr-side strong {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 390px) {
+  .university-brand img {
+    width: 65px;
+    height: 65px;
+  }
+
+  #hero-title {
+    font-size: 44px;
+  }
+}

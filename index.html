@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073d2d">
+  <meta name="description"
+    content="UTSH Informa: descubre avisos, eventos, becas y objetos perdidos de la Universidad Tecnológica de la Sierra Hidalguense. Descarga la aplicación para Android.">
+  <title>UTSH Informa | Descarga la app</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="vendor/qrcode-local.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <!-- La imagen de la UTSH se utiliza como fondo de toda la página. -->
+  <div class="campus-bg" aria-hidden="true"></div>
+  <div class="color-overlay" aria-hidden="true"></div>
+
+
+  <div class="page-shell" id="inicio">
+
+
+    <main class="hero">
+      <section class="hero-content" aria-labelledby="hero-title">
+        <div class="university-brand">
+          <img src="assets/logo_utsh.jpg" alt="Logotipo de la Universidad Tecnológica de la Sierra Hidalguense">
+          <span>UNIVERSIDAD TECNOLÓGICA<br>DE LA SIERRA HIDALGUENSE</span>
+        </div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> APLICACIÓN UNIVERSITARIA</div>
+        <h1 id="hero-title">UTSH <span class="title-accent">Informa<span class="title-dot">.</span></span></h1>
+        <p class="intro">Reúne los avisos escolares, eventos, becas y objetos perdidos que
+          necesitas conocer.</p>
+        <div class="features" aria-label="Funciones de UTSH Informa">
+          <span><span aria-hidden="true">↗</span> Avisos</span>
+          <span><span aria-hidden="true">◷</span> Eventos</span>
+          <span><span aria-hidden="true">✧</span> Becas</span>
+          <span><span aria-hidden="true">⌖</span> Objetos perdidos</span>
+        </div>
+        <div class="team-section" aria-label="Equipo de desarrollo">
+          <h2 class="team-title">Nuestro equipo</h2>
+          <div class="team-names">
+            <strong>Rita Yamelith</strong>
+            <strong>Liliana del Angles Peres</strong>
+            <strong>Yuritzzi</strong>
+            <strong>José María Cano Cruz</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-panel" aria-labelledby="download-heading">
+
+        <h2 id="download-heading">Descarga el <em>APK.</em></h2>
+        <div class="qr-zone">
+          <div class="qr-frame">
+            <div id="qr-code" class="qr-code" aria-label="Código QR para descargar UTSH Informa"></div>
+            <div id="qr-placeholder" class="qr-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="74" height="74" fill="none" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="4.5" stroke-linejoin="round">
+                  <path d="M7 7h24v24H7zM49 7h24v24H49zM7 49h24v24H7z" />
+                  <path d="M49 49h10v10H49zM67 49v9M49 68h10M67 68h6M67 60h6" />
+                </g>
+                <g fill="currentColor">
+                  <path d="M15 15h8v8h-8zM57 15h8v8h-8zM15 57h8v8h-8z" />
+                </g>
+              </svg>
+              <span>QR próximamente</span>
+            </div>
+          </div>
+          <div class="qr-side"><span class="qr-number">UTSH INFORMA</span><strong>Escanea el QR</strong><span>O haz clic
+              en «Descargar APK»</span></div>
+        </div>
+        <a id="apk-link" class="download-button is-disabled" aria-disabled="true" tabindex="-1">
+          <span>Descargar APK</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
+          </svg>
+        </a>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>
