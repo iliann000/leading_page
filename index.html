@@ -5,9 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073d2d">
+  <meta property="og:title" content="UTSH Informa | La app de tu comunidad universitaria">
+  <meta property="og:description" content="Avisos oficiales, agenda de eventos, convocatorias de becas y objetos perdidos de la UTSH en una sola app para Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/portada_utsh.png">
   <meta name="description"
     content="UTSH Informa: descubre avisos, eventos, becas y objetos perdidos de la Universidad Tecnológica de la Sierra Hidalguense. Descarga la aplicación para Android.">
-  <title>UTSH Informa | Descarga la app</title>
+  <title>UTSH Informa | Avisos, eventos, becas y objetos perdidos de la UTSH</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script defer src="config.js"></script>
@@ -40,13 +44,34 @@
           <span><span aria-hidden="true">✧</span> Becas</span>
           <span><span aria-hidden="true">⌖</span> Objetos perdidos</span>
         </div>
+        <a class="learn-more" href="#que-es">Conoce cómo funciona <span aria-hidden="true">↓</span></a>
         <div class="team-section" aria-label="Equipo de desarrollo">
           <h2 class="team-title">Nuestro equipo</h2>
           <div class="team-names">
-            <strong>Rita Yamelith</strong>
-            <strong>Liliana Perez del Angel</strong>
-            <strong>Yuritzi Reyes Gonsalez</strong>
-            <strong>José María Cano Cruz</strong>
+            <figure class="member">
+              <strong>Rita Yamelith</strong>
+              <span class="member-photo" data-initials="RY">
+                <img src="assets/rita.jpg" alt="Foto de Rita Yamelith" loading="lazy" onerror="this.remove()">
+              </span>
+            </figure>
+            <figure class="member">
+              <strong>Liliana Perez del Angel</strong>
+              <span class="member-photo" data-initials="LP">
+                <img src="assets/liliana.jpg" alt="Foto de Liliana Perez del Angel" loading="lazy" onerror="this.remove()">
+              </span>
+            </figure>
+            <figure class="member">
+              <strong>Yuritzi Reyes Gonsalez</strong>
+              <span class="member-photo" data-initials="YR">
+                <img src="assets/yuritzi.jpg" alt="Foto de Yuritzi Reyes Gonsalez" loading="lazy" onerror="this.remove()">
+              </span>
+            </figure>
+            <figure class="member">
+              <strong>José María Cano Cruz</strong>
+              <span class="member-photo" data-initials="JC">
+                <img src="assets/jose.jpg" alt="Foto de José María Cano Cruz" loading="lazy" onerror="this.remove()">
+              </span>
+            </figure>
           </div>
         </div>
       </section>
@@ -80,8 +105,231 @@
             <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
           </svg>
         </a>
+        <p id="download-status" class="download-status" role="status">Android · archivo APK</p>
       </section>
     </main>
+
+    <!-- ================= ¿QUÉ ES? ================= -->
+    <section class="section" id="que-es" aria-labelledby="que-es-title">
+      <div class="section-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ¿QUÉ ES UTSH INFORMA?</div>
+        <h2 id="que-es-title" class="section-title">Todo lo que pasa en tu universidad, <span class="title-accent">en un solo lugar.</span></h2>
+        <p class="section-lead">UTSH Informa es una aplicación móvil para la comunidad de la Universidad Tecnológica de la
+          Sierra Hidalguense. Reúne en un mismo sitio los comunicados oficiales, la agenda de actividades, las
+          convocatorias de becas y los reportes de objetos extraviados, para que ya no dependas de mensajes sueltos,
+          carteles o grupos de chat para enterarte de lo importante.</p>
+        <div class="stats">
+          <div class="stat"><strong>4</strong><span>módulos: avisos, agenda, becas y objetos perdidos</span></div>
+          <div class="stat"><strong>3</strong><span>perfiles: alumnos, docentes y administración</span></div>
+          <div class="stat"><strong>28</strong><span>programas académicos de TSU, licenciatura e ingeniería</span></div>
+          <div class="stat"><strong>1</strong><span>cuenta institucional para entrar a todo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MÓDULOS ================= -->
+    <section class="section" id="modulos" aria-labelledby="modulos-title">
+      <div class="section-head">
+        <div class="eyebrow"><span class="eyebrow-line"></span> MÓDULOS DE LA APP</div>
+        <h2 id="modulos-title" class="section-title on-photo">Cuatro espacios, <span class="title-accent">una sola app.</span></h2>
+      </div>
+      <div class="module-grid">
+
+        <article class="module-card">
+          <div class="module-icon" aria-hidden="true">↗</div>
+          <h3>Avisos</h3>
+          <p>Los comunicados más importantes de la comunidad UTSH, ordenados y siempre a la mano.</p>
+          <ul>
+            <li>Clasificados por tipo (aviso, trámite o actividad) y por categoría (institucional, comunidad o clima).</li>
+            <li>Con imagen, fecha de publicación y fecha de expiración opcional.</li>
+            <li>Marca los avisos como leídos y revisa los que tienes pendientes desde el inicio.</li>
+            <li>Los publican docentes autorizados, que también pueden guardar borradores y editar sus publicaciones.</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-icon" aria-hidden="true">◷</div>
+          <h3>Agenda</h3>
+          <p>Organiza tus días y no te pierdas las actividades de la universidad.</p>
+          <ul>
+            <li>Eventos de esta semana, de la semana siguiente y del mes.</li>
+            <li>Cada evento indica fecha y hora de inicio y de cierre, lugar y descripción.</li>
+            <li>Detalle completo con imagen y datos del área responsable.</li>
+            <li>La información es publicada por la administración de la app.</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-icon" aria-hidden="true">✧</div>
+          <h3>Becas</h3>
+          <p>Descubre convocatorias y oportunidades para seguir aprendiendo.</p>
+          <ul>
+            <li>Convocatorias del mes actual con su fecha límite de cierre.</li>
+            <li>Lista clara de requisitos: kárdex, constancia de estudios, carta de motivos, comprobantes y más.</li>
+            <li>Enlace directo a la convocatoria oficial.</li>
+            <li>Es un espacio informativo: la app no recibe solicitudes, el trámite se hace en la convocatoria oficial.</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-icon" aria-hidden="true">⌖</div>
+          <h3>Objetos perdidos</h3>
+          <p>Reportes y hallazgos compartidos por nuestra comunidad para que cada cosa regrese a su dueño.</p>
+          <ul>
+            <li>Reporta lo que perdiste o lo que encontraste, con fotografía (máximo 5 MB) y el lugar del reporte.</li>
+            <li>Busca un objeto entre todos los reportes publicados.</li>
+            <li>Comenta y responde en cada reporte para coordinar la entrega.</li>
+            <li>Marca el objeto como «encontrado» cuando se resuelva.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= ROLES ================= -->
+    <section class="section" id="para-quien" aria-labelledby="roles-title">
+      <div class="section-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PARA QUIÉN ES</div>
+        <h2 id="roles-title" class="section-title">Pensada para toda la <span class="title-accent">comunidad.</span></h2>
+        <p class="section-lead">Cada persona ve lo que necesita y solo puede hacer lo que le corresponde. Los permisos
+          los define la cuenta, no el usuario, y se validan también en el servidor.</p>
+        <div class="roles">
+          <div class="role">
+            <h3>Alumnos</h3>
+            <p>Se registran por su cuenta con matrícula, carrera y cuatrimestre.</p>
+            <ul>
+              <li>Consultan avisos, agenda y becas.</li>
+              <li>Reportan objetos perdidos y comentan en ellos.</li>
+              <li>Reciben notificaciones.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <h3>Docentes</h3>
+            <p>Acceso autorizado por la administración sobre una cuenta ya registrada.</p>
+            <ul>
+              <li>Publican, editan y eliminan sus avisos.</li>
+              <li>Guardan borradores y revisan «Mis publicaciones».</li>
+              <li>También reportan objetos y comentan.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <h3>Administración</h3>
+            <p>El superadministrador cuida el orden y la calidad de la información.</p>
+            <ul>
+              <li>Publica eventos y becas.</li>
+              <li>Autoriza el acceso docente con su correo institucional.</li>
+              <li>Busca y gestiona cuentas de usuario.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FUNCIONES ================= -->
+    <section class="section" id="funciones" aria-labelledby="funciones-title">
+      <div class="section-head">
+        <div class="eyebrow"><span class="eyebrow-line"></span> Y ADEMÁS</div>
+        <h2 id="funciones-title" class="section-title on-photo">Detalles que <span class="title-accent">hacen la diferencia.</span></h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><span class="feature-icon" aria-hidden="true">◔</span><h3>Notificaciones</h3><p>Centro de avisos dentro de la app y permiso de notificaciones en tu dispositivo para enterarte a tiempo.</p></div>
+        <div class="feature"><span class="feature-icon" aria-hidden="true">✉</span><h3>Registro con correo institucional</h3><p>Solo cuentas @utsh.edu.mx, con confirmación por correo para proteger a la comunidad.</p></div>
+        <div class="feature"><span class="feature-icon" aria-hidden="true">☺</span><h3>Perfil personal</h3><p>Actualiza tus datos, tu foto, tu carrera y tu cuatrimestre cuando lo necesites.</p></div>
+        <div class="feature"><span class="feature-icon" aria-hidden="true">◐</span><h3>Modo claro y oscuro</h3><p>Cambia el tema de la app con un toque, de día o de noche.</p></div>
+        <div class="feature"><span class="feature-icon" aria-hidden="true">⚿</span><h3>Recupera tu acceso</h3><p>¿Olvidaste tu contraseña? Te enviamos un enlace seguro a tu correo para crear una nueva.</p></div>
+        <div class="feature"><span class="feature-icon" aria-hidden="true">✓</span><h3>Seguridad por roles</h3><p>Cada acción está limitada por el rol de la cuenta, y puedes eliminar tu cuenta cuando quieras.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= CÓMO EMPEZAR ================= -->
+    <section class="section" id="como-empezar" aria-labelledby="pasos-title">
+      <div class="section-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CÓMO EMPEZAR</div>
+        <h2 id="pasos-title" class="section-title">Listo en <span class="title-accent">tres pasos.</span></h2>
+        <ol class="steps">
+          <li><span class="step-num">1</span><div><h3>Descarga e instala el APK</h3><p>Escanea el código QR o usa el botón «Descargar APK» de esta página y abre el archivo en tu teléfono Android.</p></div></li>
+          <li><span class="step-num">2</span><div><h3>Crea tu cuenta</h3><p>Regístrate con tu nombre, matrícula y correo institucional. Confirma el enlace que llegará a tu bandeja de entrada.</p></div></li>
+          <li><span class="step-num">3</span><div><h3>Explora tu campus</h3><p>Inicia sesión, elige tu carrera y cuatrimestre, activa las notificaciones y entérate de todo.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= INSTALACIÓN ================= -->
+    <section class="section" id="instalacion" aria-labelledby="install-title">
+      <div class="section-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INSTALACIÓN EN ANDROID</div>
+        <h2 id="install-title" class="section-title">Cómo instalar el <span class="title-accent">APK.</span></h2>
+        <p class="section-lead">UTSH Informa se distribuye como archivo APK desde este sitio. Android te pedirá
+          permiso la primera vez porque la app no viene de una tienda de aplicaciones.</p>
+        <ol class="install-list">
+          <li>Descarga el archivo <strong>utsh_informa.apk</strong> desde esta página.</li>
+          <li>Ábrelo desde la notificación de descarga o desde la carpeta «Descargas».</li>
+          <li>Si Android lo solicita, permite la instalación desde este origen (navegador o administrador de archivos).</li>
+          <li>Toca <strong>Instalar</strong> y, al terminar, abre UTSH Informa.</li>
+        </ol>
+        <p class="note">Descarga el archivo únicamente desde esta página oficial. Por ahora la app solo está disponible para Android.</p>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="section-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PREGUNTAS FRECUENTES</div>
+        <h2 id="faq-title" class="section-title">Resolvemos <span class="title-accent">tus dudas.</span></h2>
+        <div class="faq">
+          <details>
+            <summary>¿Necesito una cuenta para usar la app?</summary>
+            <p>Sí. Los alumnos se registran con su matrícula y su correo institucional @utsh.edu.mx, y deben confirmar el correo que reciben antes de iniciar sesión.</p>
+          </details>
+          <details>
+            <summary>¿Cómo obtengo acceso como docente?</summary>
+            <p>Primero crea una cuenta con tu correo institucional. Después, la administración de la app autoriza tu acceso docente con tu correo y tu clave docente.</p>
+          </details>
+          <details>
+            <summary>¿Puedo solicitar una beca desde la app?</summary>
+            <p>No. El módulo de becas es informativo: te muestra convocatorias, requisitos y fechas, y te lleva a la convocatoria oficial donde se realiza el trámite.</p>
+          </details>
+          <details>
+            <summary>¿Quién puede publicar avisos, eventos y becas?</summary>
+            <p>Los avisos los publican docentes autorizados; los eventos y las becas, la administración. Los objetos perdidos pueden reportarlos alumnos y docentes.</p>
+          </details>
+          <details>
+            <summary>¿Qué hago si olvidé mi contraseña?</summary>
+            <p>En la pantalla de inicio de sesión elige «¿Olvidaste tu contraseña?». Recibirás un enlace seguro en tu correo para crear una nueva.</p>
+          </details>
+          <details>
+            <summary>¿Hay versión para iPhone?</summary>
+            <p>Por ahora UTSH Informa está disponible para Android mediante el APK de esta página.</p>
+          </details>
+          <details>
+            <summary>¿Dónde pido ayuda?</summary>
+            <p>Si necesitas ayuda con tu cuenta o con la app, contacta a soporte institucional de la UTSH.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="cta">
+        <h2 id="cta-title">Tu campus, <em>en tu bolsillo.</em></h2>
+        <p>Descarga UTSH Informa y mantente al día con lo que pasa en la UTSH.</p>
+        <a class="cta-button" href="#inicio">Ir a la descarga <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="page-footer">
+      <div class="footer-brand">
+        <img src="assets/logo_utsh.jpg" alt="Logotipo de la UTSH">
+        <div>
+          <strong>UTSH Informa</strong>
+          <span>Universidad Tecnológica de la Sierra Hidalguense</span>
+        </div>
+      </div>
+      <p class="footer-team">Desarrollado por Rita Yamelith, Liliana Perez del Angel, Yuritzi Reyes Gonsalez y José María Cano Cruz.</p>
+      <p class="footer-legal">Proyecto universitario de la comunidad UTSH. Disponible para Android.</p>
+    </footer>
   </div>
 </body>
 
