@@ -4,349 +4,708 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#073d2d">
+  <meta name="theme-color" content="#052b20">
+  <meta name="description"
+    content="UTSH Informa: avisos, eventos, becas y objetos perdidos de la Universidad Tecnológica de la Sierra Hidalguense en una sola app. Descárgala para Android.">
   <meta property="og:title" content="UTSH Informa | La app de tu comunidad universitaria">
-  <meta property="og:description" content="Avisos oficiales, agenda de eventos, convocatorias de becas y objetos perdidos de la UTSH en una sola app para Android.">
+  <meta property="og:description"
+    content="Avisos oficiales, agenda de eventos, convocatorias de becas y objetos perdidos de la UTSH en una sola app para Android.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/portada_utsh.png">
-  <meta name="description"
-    content="UTSH Informa: descubre avisos, eventos, becas y objetos perdidos de la Universidad Tecnológica de la Sierra Hidalguense. Descarga la aplicación para Android.">
   <title>UTSH Informa | Avisos, eventos, becas y objetos perdidos de la UTSH</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
   <script defer src="config.js"></script>
   <script defer src="vendor/qrcode-local.js"></script>
   <script defer src="script.js"></script>
 </head>
 
 <body>
-  <!-- La imagen de la UTSH solo se muestra en la zona de bienvenida y descarga. -->
-  <div class="hero-zone">
-  <div class="campus-bg" aria-hidden="true"></div>
-  <div class="color-overlay" aria-hidden="true"></div>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-  <div class="page-shell" id="inicio">
+  <!-- ================= NAVEGACIÓN ================= -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#inicio" aria-label="UTSH Informa, ir al inicio">
+        <img src="assets/logo_utsh.jpg" alt="" width="36" height="36">
+        <span>UTSH <em>Informa</em></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#la-app">La app</a></li>
+        <li><a href="#modulos">Módulos</a></li>
+        <li><a href="#para-quien">Para quién</a></li>
+        <li><a href="#como-empezar">Cómo empezar</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+      <a class="btn btn-lime btn-sm" href="#descargar">Descargar</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
+        aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
 
+  <main id="contenido">
 
-    <main class="hero">
-      <section class="hero-content" aria-labelledby="hero-title">
-        <div class="university-brand">
-          <img src="assets/logo_utsh.jpg" alt="Logotipo de la Universidad Tecnológica de la Sierra Hidalguense">
-          <span>UNIVERSIDAD TECNOLÓGICA<br>DE LA SIERRA HIDALGUENSE</span>
-        </div>
-        <div class="eyebrow"><span class="eyebrow-line"></span> APLICACIÓN UNIVERSITARIA</div>
-        <h1 id="hero-title">UTSH <span class="title-accent">Informa<span class="title-dot">.</span></span></h1>
-        <p class="intro">Reúne los avisos escolares, eventos, becas y objetos perdidos que
-          necesitas conocer.</p>
-        <div class="features" aria-label="Funciones de UTSH Informa">
-          <span><span aria-hidden="true">↗</span> Avisos</span>
-          <span><span aria-hidden="true">◷</span> Eventos</span>
-          <span><span aria-hidden="true">✧</span> Becas</span>
-          <span><span aria-hidden="true">⌖</span> Objetos perdidos</span>
-        </div>
-        <a class="learn-more" href="#que-es">Conoce cómo funciona <span aria-hidden="true">↓</span></a>
-</section>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
 
-      <section class="download-panel" aria-labelledby="download-heading">
-
-        <h2 id="download-heading">Descarga el <em>APK.</em></h2>
-        <div class="qr-zone">
-          <div class="qr-frame">
-            <div id="qr-code" class="qr-code" aria-label="Código QR para descargar UTSH Informa"></div>
-            <div id="qr-placeholder" class="qr-placeholder" aria-hidden="true">
-              <svg viewBox="0 0 80 80" width="74" height="74" fill="none" aria-hidden="true">
-                <g stroke="currentColor" stroke-width="4.5" stroke-linejoin="round">
-                  <path d="M7 7h24v24H7zM49 7h24v24H49zM7 49h24v24H7z" />
-                  <path d="M49 49h10v10H49zM67 49v9M49 68h10M67 68h6M67 60h6" />
-                </g>
-                <g fill="currentColor">
-                  <path d="M15 15h8v8h-8zM57 15h8v8h-8zM15 57h8v8h-8z" />
-                </g>
+        <div class="hero-copy">
+          <p class="pill"><span class="pulse" aria-hidden="true"></span> App oficial para la comunidad UTSH</p>
+          <h1 id="hero-title">
+            <span class="line"><span>Tu campus,</span></span>
+            <span class="line"><span><em>siempre al día.</em></span></span>
+          </h1>
+          <p class="lead">UTSH Informa reúne los avisos oficiales, la agenda de eventos, las convocatorias de becas y los
+            objetos perdidos de la Universidad Tecnológica de la Sierra Hidalguense en una sola aplicación.</p>
+          <div class="cta-row">
+            <a class="btn btn-lime" href="#descargar">
+              Descargar APK
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M5 19h14" />
               </svg>
-              <span>Escanea el QR</span>
+            </a>
+            <a class="btn btn-ghost" href="#modulos">Ver cómo funciona</a>
+          </div>
+          <ul class="trust" aria-label="Datos clave">
+            <li><strong>4</strong> módulos</li>
+            <li><strong>3</strong> perfiles de usuario</li>
+            <li><strong>@utsh.edu.mx</strong> acceso institucional</li>
+          </ul>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="stage-frame">
+            <img id="stage-img" src="assets/portada_utsh.png" alt="" width="2250" height="1200">
+          </div>
+          <div class="chip chip-a">
+            <span class="chip-icon"><svg viewBox="0 0 24 24">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0" />
+              </svg></span>
+            <span><strong>Nuevo aviso</strong><small>Comunicado institucional</small></span>
+          </div>
+          <div class="chip chip-b">
+            <span class="chip-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg></span>
+            <span><strong>Agenda</strong><small>Eventos de esta semana</small></span>
+          </div>
+          <div class="chip chip-c">
+            <span class="chip-icon"><svg viewBox="0 0 24 24">
+                <path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 3 9 3 12 0v-5" />
+              </svg></span>
+            <span><strong>Becas</strong><small>Convocatorias del mes</small></span>
+          </div>
+        </div>
+
+      </div>
+
+      <a class="scroll-cue" href="#la-app" aria-label="Bajar a la siguiente sección">
+        <span>Descubre</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14m-6-6 6 6 6-6" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ================= CINTA ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <ul>
+          <li>Avisos oficiales</li>
+          <li>Agenda de eventos</li>
+          <li>Becas</li>
+          <li>Objetos perdidos</li>
+          <li>Notificaciones</li>
+          <li>Modo claro y oscuro</li>
+          <li>Perfil personal</li>
+          <li>Seguridad por roles</li>
+        </ul>
+        <ul>
+          <li>Avisos oficiales</li>
+          <li>Agenda de eventos</li>
+          <li>Becas</li>
+          <li>Objetos perdidos</li>
+          <li>Notificaciones</li>
+          <li>Modo claro y oscuro</li>
+          <li>Perfil personal</li>
+          <li>Seguridad por roles</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= 01 · LA APP ================= -->
+    <section class="section" id="la-app" aria-labelledby="la-app-title">
+      <div class="container split">
+        <div class="reveal">
+          <p class="kicker"><span>01</span> La app</p>
+          <h2 id="la-app-title">Todo lo que pasa en tu universidad, <em>en un solo lugar.</em></h2>
+        </div>
+        <div class="reveal" style="--d:.1s">
+          <p class="body-lg">UTSH Informa es una aplicación móvil para la comunidad de la Universidad Tecnológica de la
+            Sierra Hidalguense. Reúne los comunicados oficiales, la agenda de actividades, las convocatorias de becas y
+            los reportes de objetos extraviados, para que ya no dependas de mensajes sueltos, carteles o grupos de chat
+            para enterarte de lo importante.</p>
+          <dl class="counters">
+            <div><dt data-count="4">4</dt><dd>módulos: avisos, agenda, becas y objetos perdidos</dd></div>
+            <div><dt data-count="3">3</dt><dd>perfiles: alumnos, docentes y administración</dd></div>
+            <div><dt data-count="28">28</dt><dd>programas académicos de TSU, licenciatura e ingeniería</dd></div>
+            <div><dt data-count="1">1</dt><dd>cuenta institucional para entrar a todo</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 · MÓDULOS ================= -->
+    <section class="section" id="modulos" aria-labelledby="modulos-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>02</span> Módulos</p>
+          <h2 id="modulos-title">Cuatro espacios, <em>una sola app.</em></h2>
+          <p class="sub">Cada módulo resuelve algo concreto de tu vida en el campus.</p>
+        </header>
+
+        <div class="bento">
+
+          <article class="card card-avisos reveal">
+            <div class="card-top">
+              <span class="icon"><svg viewBox="0 0 24 24">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0" />
+                </svg></span>
+              <span class="tag">Módulo 1</span>
+            </div>
+            <h3>Avisos</h3>
+            <p>Los comunicados más importantes de la comunidad UTSH, ordenados y siempre a la mano.</p>
+            <ul class="ticks">
+              <li>Clasificados por tipo (aviso, trámite o actividad) y por categoría (institucional, comunidad o clima).
+              </li>
+              <li>Con imagen, fecha de publicación y fecha de expiración opcional.</li>
+              <li>Marca los avisos como leídos y revisa los pendientes desde el inicio.</li>
+              <li>Los publican docentes autorizados, que también guardan borradores y editan sus publicaciones.</li>
+            </ul>
+          </article>
+
+          <article class="card card-agenda reveal" style="--d:.08s">
+            <div class="card-top">
+              <span class="icon"><svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg></span>
+              <span class="tag">Módulo 2</span>
+            </div>
+            <h3>Agenda</h3>
+            <p>Organiza tus días y no te pierdas las actividades de la universidad.</p>
+            <ul class="ticks">
+              <li>Eventos de esta semana, de la siguiente y del mes.</li>
+              <li>Fecha y hora de inicio y cierre, lugar y descripción.</li>
+              <li>Detalle con imagen y datos del área responsable.</li>
+              <li>Información publicada por la administración.</li>
+            </ul>
+          </article>
+
+          <article class="card card-becas reveal">
+            <div class="card-top">
+              <span class="icon"><svg viewBox="0 0 24 24">
+                  <path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 3 9 3 12 0v-5" />
+                </svg></span>
+              <span class="tag">Módulo 3</span>
+            </div>
+            <h3>Becas</h3>
+            <p>Descubre convocatorias y oportunidades para seguir aprendiendo.</p>
+            <ul class="ticks">
+              <li>Convocatorias del mes con su fecha límite de cierre.</li>
+              <li>Requisitos claros: kárdex, constancia de estudios, carta de motivos y más.</li>
+              <li>Enlace directo a la convocatoria oficial.</li>
+              <li>Espacio informativo: la app no recibe solicitudes; el trámite se hace en la convocatoria oficial.</li>
+            </ul>
+          </article>
+
+          <article class="card card-objetos reveal" style="--d:.08s">
+            <div class="card-top">
+              <span class="icon"><svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg></span>
+              <span class="tag">Módulo 4</span>
+            </div>
+            <h3>Objetos perdidos</h3>
+            <p>Reportes y hallazgos compartidos por la comunidad para que cada cosa regrese a su dueño.</p>
+            <ul class="ticks">
+              <li>Reporta lo que perdiste o encontraste, con fotografía (máximo 5 MB) y lugar.</li>
+              <li>Busca un objeto entre todos los reportes publicados.</li>
+              <li>Comenta y responde en cada reporte para coordinar la entrega.</li>
+              <li>Marca el objeto como «encontrado» cuando se resuelva.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 · PARA QUIÉN ================= -->
+    <section class="section" id="para-quien" aria-labelledby="roles-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>03</span> Para quién</p>
+          <h2 id="roles-title">Pensada para toda la <em>comunidad.</em></h2>
+          <p class="sub">Cada persona ve lo que necesita y solo puede hacer lo que le corresponde. Los permisos los
+            define la cuenta y se validan también en el servidor.</p>
+        </header>
+
+        <div class="tabs reveal">
+          <div class="tab-list" role="tablist" aria-label="Perfiles de usuario">
+            <button class="tab is-active" role="tab" id="tab-alumnos" aria-selected="true" aria-controls="panel-alumnos"
+              type="button"><span>01</span> Alumnos</button>
+            <button class="tab" role="tab" id="tab-docentes" aria-selected="false" aria-controls="panel-docentes"
+              tabindex="-1" type="button"><span>02</span> Docentes</button>
+            <button class="tab" role="tab" id="tab-admin" aria-selected="false" aria-controls="panel-admin"
+              tabindex="-1" type="button"><span>03</span> Administración</button>
+          </div>
+
+          <div class="tab-panels">
+            <div class="panel is-active" role="tabpanel" id="panel-alumnos" aria-labelledby="tab-alumnos">
+              <h3>Alumnos</h3>
+              <p>Se registran por su cuenta con matrícula, carrera y cuatrimestre.</p>
+              <ul class="ticks">
+                <li>Consultan avisos, agenda y becas.</li>
+                <li>Reportan objetos perdidos y comentan en ellos.</li>
+                <li>Reciben notificaciones y marcan los avisos como leídos.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-docentes" aria-labelledby="tab-docentes" hidden>
+              <h3>Docentes</h3>
+              <p>Acceso autorizado por la administración sobre una cuenta ya registrada.</p>
+              <ul class="ticks">
+                <li>Publican, editan y eliminan sus avisos.</li>
+                <li>Guardan borradores y revisan «Mis publicaciones».</li>
+                <li>También reportan objetos perdidos y comentan.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin" hidden>
+              <h3>Administración</h3>
+              <p>El superadministrador cuida el orden y la calidad de la información.</p>
+              <ul class="ticks">
+                <li>Publica eventos y becas.</li>
+                <li>Autoriza el acceso docente con su correo institucional.</li>
+                <li>Busca y gestiona cuentas de usuario.</li>
+              </ul>
             </div>
           </div>
-          <div class="qr-side"><span class="qr-number">UTSH INFORMA</span><strong>Escanea el QR</strong><span>O haz clic
-              en «Descargar APK»</span></div>
-        </div>
-        <a id="apk-link" class="download-button is-disabled" aria-disabled="true" tabindex="-1">
-          <span>Descargar APK</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
-          </svg>
-        </a>
-        <p id="download-status" class="download-status" role="status">Android · archivo APK</p>
-      </section>
-    </main>
-  </div>
-  </div>
-
-  <!-- Resto de la página: fondo de un solo color. -->
-  <div class="content-zone">
-
-    <!-- ================= ¿QUÉ ES? ================= -->
-    <section class="section" id="que-es" aria-labelledby="que-es-title">
-      <div class="section-card">
-        <div class="eyebrow"><span class="eyebrow-line"></span> ¿QUÉ ES UTSH INFORMA?</div>
-        <h2 id="que-es-title" class="section-title">Todo lo que pasa en tu universidad, <span class="title-accent">en un solo lugar.</span></h2>
-        <p class="section-lead">UTSH Informa es una aplicación móvil para la comunidad de la Universidad Tecnológica de la
-          Sierra Hidalguense. Reúne en un mismo sitio los comunicados oficiales, la agenda de actividades, las
-          convocatorias de becas y los reportes de objetos extraviados, para que ya no dependas de mensajes sueltos,
-          carteles o grupos de chat para enterarte de lo importante.</p>
-        <div class="stats">
-          <div class="stat"><strong>4</strong><span>módulos: avisos, agenda, becas y objetos perdidos</span></div>
-          <div class="stat"><strong>3</strong><span>perfiles: alumnos, docentes y administración</span></div>
-          <div class="stat"><strong>28</strong><span>programas académicos de TSU, licenciatura e ingeniería</span></div>
-          <div class="stat"><strong>1</strong><span>cuenta institucional para entrar a todo</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= MÓDULOS ================= -->
-    <section class="section" id="modulos" aria-labelledby="modulos-title">
-      <div class="section-head">
-        <div class="eyebrow"><span class="eyebrow-line"></span> MÓDULOS DE LA APP</div>
-        <h2 id="modulos-title" class="section-title on-photo">Cuatro espacios, <span class="title-accent">una sola app.</span></h2>
-      </div>
-      <div class="module-grid">
+    <!-- ================= DETALLES ================= -->
+    <section class="section" id="detalles" aria-labelledby="detalles-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>04</span> Y además</p>
+          <h2 id="detalles-title">Detalles que <em>hacen la diferencia.</em></h2>
+        </header>
 
-        <article class="module-card">
-          <div class="module-icon" aria-hidden="true">↗</div>
-          <h3>Avisos</h3>
-          <p>Los comunicados más importantes de la comunidad UTSH, ordenados y siempre a la mano.</p>
-          <ul>
-            <li>Clasificados por tipo (aviso, trámite o actividad) y por categoría (institucional, comunidad o clima).</li>
-            <li>Con imagen, fecha de publicación y fecha de expiración opcional.</li>
-            <li>Marca los avisos como leídos y revisa los que tienes pendientes desde el inicio.</li>
-            <li>Los publican docentes autorizados, que también pueden guardar borradores y editar sus publicaciones.</li>
-          </ul>
-        </article>
-
-        <article class="module-card">
-          <div class="module-icon" aria-hidden="true">◷</div>
-          <h3>Agenda</h3>
-          <p>Organiza tus días y no te pierdas las actividades de la universidad.</p>
-          <ul>
-            <li>Eventos de esta semana, de la semana siguiente y del mes.</li>
-            <li>Cada evento indica fecha y hora de inicio y de cierre, lugar y descripción.</li>
-            <li>Detalle completo con imagen y datos del área responsable.</li>
-            <li>La información es publicada por la administración de la app.</li>
-          </ul>
-        </article>
-
-        <article class="module-card">
-          <div class="module-icon" aria-hidden="true">✧</div>
-          <h3>Becas</h3>
-          <p>Descubre convocatorias y oportunidades para seguir aprendiendo.</p>
-          <ul>
-            <li>Convocatorias del mes actual con su fecha límite de cierre.</li>
-            <li>Lista clara de requisitos: kárdex, constancia de estudios, carta de motivos, comprobantes y más.</li>
-            <li>Enlace directo a la convocatoria oficial.</li>
-            <li>Es un espacio informativo: la app no recibe solicitudes, el trámite se hace en la convocatoria oficial.</li>
-          </ul>
-        </article>
-
-        <article class="module-card">
-          <div class="module-icon" aria-hidden="true">⌖</div>
-          <h3>Objetos perdidos</h3>
-          <p>Reportes y hallazgos compartidos por nuestra comunidad para que cada cosa regrese a su dueño.</p>
-          <ul>
-            <li>Reporta lo que perdiste o lo que encontraste, con fotografía (máximo 5 MB) y el lugar del reporte.</li>
-            <li>Busca un objeto entre todos los reportes publicados.</li>
-            <li>Comenta y responde en cada reporte para coordinar la entrega.</li>
-            <li>Marca el objeto como «encontrado» cuando se resuelva.</li>
-          </ul>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ================= ROLES ================= -->
-    <section class="section" id="para-quien" aria-labelledby="roles-title">
-      <div class="section-card">
-        <div class="eyebrow"><span class="eyebrow-line"></span> PARA QUIÉN ES</div>
-        <h2 id="roles-title" class="section-title">Pensada para toda la <span class="title-accent">comunidad.</span></h2>
-        <p class="section-lead">Cada persona ve lo que necesita y solo puede hacer lo que le corresponde. Los permisos
-          los define la cuenta, no el usuario, y se validan también en el servidor.</p>
-        <div class="roles">
-          <div class="role">
-            <h3>Alumnos</h3>
-            <p>Se registran por su cuenta con matrícula, carrera y cuatrimestre.</p>
-            <ul>
-              <li>Consultan avisos, agenda y becas.</li>
-              <li>Reportan objetos perdidos y comentan en ellos.</li>
-              <li>Reciben notificaciones.</li>
-            </ul>
-          </div>
-          <div class="role">
-            <h3>Docentes</h3>
-            <p>Acceso autorizado por la administración sobre una cuenta ya registrada.</p>
-            <ul>
-              <li>Publican, editan y eliminan sus avisos.</li>
-              <li>Guardan borradores y revisan «Mis publicaciones».</li>
-              <li>También reportan objetos y comentan.</li>
-            </ul>
-          </div>
-          <div class="role">
-            <h3>Administración</h3>
-            <p>El superadministrador cuida el orden y la calidad de la información.</p>
-            <ul>
-              <li>Publica eventos y becas.</li>
-              <li>Autoriza el acceso docente con su correo institucional.</li>
-              <li>Busca y gestiona cuentas de usuario.</li>
-            </ul>
-          </div>
+        <div class="features">
+          <article class="feature reveal">
+            <span class="icon"><svg viewBox="0 0 24 24">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0" />
+              </svg></span>
+            <h3>Notificaciones</h3>
+            <p>Centro de avisos dentro de la app y permiso de notificaciones en tu dispositivo para enterarte a tiempo.
+            </p>
+          </article>
+          <article class="feature reveal" style="--d:.06s">
+            <span class="icon"><svg viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 7L2 7" />
+              </svg></span>
+            <h3>Registro institucional</h3>
+            <p>Solo cuentas @utsh.edu.mx, con confirmación por correo para proteger a la comunidad.</p>
+          </article>
+          <article class="feature reveal" style="--d:.12s">
+            <span class="icon"><svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg></span>
+            <h3>Perfil personal</h3>
+            <p>Actualiza tus datos, tu foto, tu carrera y tu cuatrimestre cuando lo necesites.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="icon"><svg viewBox="0 0 24 24">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" />
+              </svg></span>
+            <h3>Modo claro y oscuro</h3>
+            <p>Cambia el tema de la app con un toque, de día o de noche.</p>
+          </article>
+          <article class="feature reveal" style="--d:.06s">
+            <span class="icon"><svg viewBox="0 0 24 24">
+                <circle cx="7.5" cy="15.5" r="5.5" />
+                <path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3" />
+              </svg></span>
+            <h3>Recupera tu acceso</h3>
+            <p>¿Olvidaste tu contraseña? Te enviamos un enlace seguro a tu correo para crear una nueva.</p>
+          </article>
+          <article class="feature reveal" style="--d:.12s">
+            <span class="icon"><svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg></span>
+            <h3>Seguridad por roles</h3>
+            <p>Cada acción está limitada por el rol de la cuenta, y puedes eliminar tu cuenta cuando quieras.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= FUNCIONES ================= -->
-    <section class="section" id="funciones" aria-labelledby="funciones-title">
-      <div class="section-head">
-        <div class="eyebrow"><span class="eyebrow-line"></span> Y ADEMÁS</div>
-        <h2 id="funciones-title" class="section-title on-photo">Detalles que <span class="title-accent">hacen la diferencia.</span></h2>
-      </div>
-      <div class="feature-grid">
-        <div class="feature"><span class="feature-icon" aria-hidden="true">◔</span><h3>Notificaciones</h3><p>Centro de avisos dentro de la app y permiso de notificaciones en tu dispositivo para enterarte a tiempo.</p></div>
-        <div class="feature"><span class="feature-icon" aria-hidden="true">✉</span><h3>Registro con correo institucional</h3><p>Solo cuentas @utsh.edu.mx, con confirmación por correo para proteger a la comunidad.</p></div>
-        <div class="feature"><span class="feature-icon" aria-hidden="true">☺</span><h3>Perfil personal</h3><p>Actualiza tus datos, tu foto, tu carrera y tu cuatrimestre cuando lo necesites.</p></div>
-        <div class="feature"><span class="feature-icon" aria-hidden="true">◐</span><h3>Modo claro y oscuro</h3><p>Cambia el tema de la app con un toque, de día o de noche.</p></div>
-        <div class="feature"><span class="feature-icon" aria-hidden="true">⚿</span><h3>Recupera tu acceso</h3><p>¿Olvidaste tu contraseña? Te enviamos un enlace seguro a tu correo para crear una nueva.</p></div>
-        <div class="feature"><span class="feature-icon" aria-hidden="true">✓</span><h3>Seguridad por roles</h3><p>Cada acción está limitada por el rol de la cuenta, y puedes eliminar tu cuenta cuando quieras.</p></div>
-      </div>
-    </section>
-
-    <!-- ================= CÓMO EMPEZAR ================= -->
+    <!-- ================= 05 · CÓMO EMPEZAR ================= -->
     <section class="section" id="como-empezar" aria-labelledby="pasos-title">
-      <div class="section-card">
-        <div class="eyebrow"><span class="eyebrow-line"></span> CÓMO EMPEZAR</div>
-        <h2 id="pasos-title" class="section-title">Listo en <span class="title-accent">tres pasos.</span></h2>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>05</span> Cómo empezar</p>
+          <h2 id="pasos-title">Tres pasos <em>y listo.</em></h2>
+        </header>
+
         <ol class="steps">
-          <li><span class="step-num">1</span><div><h3>Descarga e instala el APK</h3><p>Escanea el código QR o usa el botón «Descargar APK» de esta página y abre el archivo en tu teléfono Android.</p></div></li>
-          <li><span class="step-num">2</span><div><h3>Crea tu cuenta</h3><p>Regístrate con tu nombre, matrícula y correo institucional. Confirma el enlace que llegará a tu bandeja de entrada.</p></div></li>
-          <li><span class="step-num">3</span><div><h3>Explora tu campus</h3><p>Inicia sesión, elige tu carrera y cuatrimestre, activa las notificaciones y entérate de todo.</p></div></li>
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Descarga e instala el APK</h3>
+            <p>Escanea el código QR o usa el botón de descarga de esta página y abre el archivo en tu teléfono Android.
+            </p>
+          </li>
+          <li class="step reveal" style="--d:.12s">
+            <span class="step-num">02</span>
+            <h3>Crea tu cuenta</h3>
+            <p>Regístrate con tu nombre, matrícula y correo institucional. Confirma el enlace que llegará a tu bandeja
+              de entrada.</p>
+          </li>
+          <li class="step reveal" style="--d:.24s">
+            <span class="step-num">03</span>
+            <h3>Explora tu campus</h3>
+            <p>Inicia sesión, elige tu carrera y cuatrimestre, activa las notificaciones y entérate de todo.</p>
+          </li>
         </ol>
       </div>
     </section>
 
-    <!-- ================= INSTALACIÓN ================= -->
-    <section class="section" id="instalacion" aria-labelledby="install-title">
-      <div class="section-card">
-        <div class="eyebrow"><span class="eyebrow-line"></span> INSTALACIÓN EN ANDROID</div>
-        <h2 id="install-title" class="section-title">Cómo instalar el <span class="title-accent">APK.</span></h2>
-        <p class="section-lead">UTSH Informa se distribuye como archivo APK desde este sitio. Android te pedirá
-          permiso la primera vez porque la app no viene de una tienda de aplicaciones.</p>
-        <ol class="install-list">
-          <li>Descarga el archivo <strong>utsh_informa.apk</strong> desde esta página.</li>
-          <li>Ábrelo desde la notificación de descarga o desde la carpeta «Descargas».</li>
-          <li>Si Android lo solicita, permite la instalación desde este origen (navegador o administrador de archivos).</li>
-          <li>Toca <strong>Instalar</strong> y, al terminar, abre UTSH Informa.</li>
-        </ol>
-        <p class="note">Descarga el archivo únicamente desde esta página oficial. Por ahora la app solo está disponible para Android.</p>
-      </div>
-    </section>
+    <!-- ================= 06 · DESCARGA ================= -->
+    <section class="section" id="descargar" aria-labelledby="descarga-title">
+      <div class="container">
+        <div class="download reveal">
+          <div class="download-copy">
+            <p class="kicker kicker-dark"><span>06</span> Descarga</p>
+            <h2 id="descarga-title">Pruébala <em>hoy.</em></h2>
+            <p class="body-dark">UTSH Informa se distribuye como archivo APK desde este sitio. Android te pedirá permiso
+              la primera vez porque la app no viene de una tienda de aplicaciones.</p>
+            <ol class="install">
+              <li>Descarga el archivo <strong>utsh_informa.apk</strong> desde esta página.</li>
+              <li>Ábrelo desde la notificación de descarga o la carpeta «Descargas».</li>
+              <li>Si Android lo solicita, permite la instalación desde este origen.</li>
+              <li>Toca <strong>Instalar</strong> y abre UTSH Informa.</li>
+            </ol>
+            <p class="note-dark">Descarga el archivo únicamente desde esta página oficial. Por ahora la app solo está
+              disponible para Android.</p>
+          </div>
 
-    <!-- ================= FAQ ================= -->
-    <section class="section" id="preguntas" aria-labelledby="faq-title">
-      <div class="section-card">
-        <div class="eyebrow"><span class="eyebrow-line"></span> PREGUNTAS FRECUENTES</div>
-        <h2 id="faq-title" class="section-title">Resolvemos <span class="title-accent">tus dudas.</span></h2>
-        <div class="faq">
-          <details>
-            <summary>¿Necesito una cuenta para usar la app?</summary>
-            <p>Sí. Los alumnos se registran con su matrícula y su correo institucional @utsh.edu.mx, y deben confirmar el correo que reciben antes de iniciar sesión.</p>
-          </details>
-          <details>
-            <summary>¿Cómo obtengo acceso como docente?</summary>
-            <p>Primero crea una cuenta con tu correo institucional. Después, la administración de la app autoriza tu acceso docente con tu correo y tu clave docente.</p>
-          </details>
-          <details>
-            <summary>¿Puedo solicitar una beca desde la app?</summary>
-            <p>No. El módulo de becas es informativo: te muestra convocatorias, requisitos y fechas, y te lleva a la convocatoria oficial donde se realiza el trámite.</p>
-          </details>
-          <details>
-            <summary>¿Quién puede publicar avisos, eventos y becas?</summary>
-            <p>Los avisos los publican docentes autorizados; los eventos y las becas, la administración. Los objetos perdidos pueden reportarlos alumnos y docentes.</p>
-          </details>
-          <details>
-            <summary>¿Qué hago si olvidé mi contraseña?</summary>
-            <p>En la pantalla de inicio de sesión elige «¿Olvidaste tu contraseña?». Recibirás un enlace seguro en tu correo para crear una nueva.</p>
-          </details>
-          <details>
-            <summary>¿Hay versión para iPhone?</summary>
-            <p>Por ahora UTSH Informa está disponible para Android mediante el APK de esta página.</p>
-          </details>
-          <details>
-            <summary>¿Dónde pido ayuda?</summary>
-            <p>Si necesitas ayuda con tu cuenta o con la app, contacta a soporte institucional de la UTSH.</p>
-          </details>
+          <div class="download-box">
+            <div class="qr-frame">
+              <div id="qr-code" class="qr-code" aria-label="Código QR para descargar UTSH Informa"></div>
+              <div id="qr-placeholder" class="qr-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="74" height="74" fill="none" aria-hidden="true">
+                  <g stroke="currentColor" stroke-width="4.5" stroke-linejoin="round">
+                    <path d="M7 7h24v24H7zM49 7h24v24H49zM7 49h24v24H7z" />
+                    <path d="M49 49h10v10H49zM67 49v9M49 68h10M67 68h6M67 60h6" />
+                  </g>
+                </svg>
+                <span>Escanea el QR</span>
+              </div>
+            </div>
+            <p class="qr-caption">Escanea con la cámara de tu celular</p>
+            <a id="apk-link" class="btn btn-forest is-disabled" aria-disabled="true" tabindex="-1">
+              Descargar APK
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M5 19h14" />
+              </svg>
+            </a>
+            <p id="download-status" class="download-status" role="status">Android · archivo APK</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= CTA FINAL ================= -->
-    <section class="section" aria-labelledby="cta-title">
-      <div class="cta">
-        <h2 id="cta-title">Tu campus, <em>en tu bolsillo.</em></h2>
-        <p>Descarga UTSH Informa y mantente al día con lo que pasa en la UTSH.</p>
-        <a class="cta-button" href="#inicio">Ir a la descarga <span aria-hidden="true">↑</span></a>
-      </div>
-    </section>
+    <!-- ================= 07 · EQUIPO ================= -->
+    <section class="section" id="equipo" aria-labelledby="equipo-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>07</span> Equipo</p>
+          <h2 id="equipo-title">Las personas <em>detrás de la app.</em></h2>
+          <p class="sub">Un proyecto universitario creado por nuestro equipo de desarrollo para la comunidad UTSH.</p>
+        </header>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="page-footer">
-      <div class="footer-brand">
-        <img src="assets/logo_utsh.jpg" alt="Logotipo de la UTSH">
-        <div>
-          <strong>UTSH Informa</strong>
-          <span>Universidad Tecnológica de la Sierra Hidalguense</span>
-        </div>
-      </div>
-
-      <div class="footer-team-section">
-        <span class="footer-team-label">EQUIPO DE DESARROLLO</span>
-        <div class="footer-team-grid">
-          <article class="footer-member-card">
-            <div class="footer-member-avatar" data-initials="RY">
+        <div class="team">
+          <article class="member reveal">
+            <div class="avatar" data-initials="RY">
               <img src="assets/rita.jpeg" alt="Rita Yamelit Gomez Gutierrez" loading="lazy" onerror="this.remove()">
             </div>
-            <div class="footer-member-info">
-              <strong>Rita Yamelit Gomez Gutierrez</strong>
-            </div>
+            <h3>Rita Yamelit Gomez Gutierrez</h3>
           </article>
-
-          <article class="footer-member-card">
-            <div class="footer-member-avatar" data-initials="LP">
+          <article class="member reveal" style="--d:.08s">
+            <div class="avatar" data-initials="LP">
               <img src="assets/liliana.jpg" alt="Liliana Perez del Angel" loading="lazy" onerror="this.remove()">
             </div>
-            <div class="footer-member-info">
-              <strong>Liliana Perez del Angel</strong>
-            </div>
+            <h3>Liliana Perez del Angel</h3>
           </article>
-
-          <article class="footer-member-card">
-            <div class="footer-member-avatar" data-initials="YR">
+          <article class="member reveal" style="--d:.16s">
+            <div class="avatar" data-initials="YR">
               <img src="assets/yuritzi.jpeg" alt="Yuritzi Reyes Gonsalez" loading="lazy" onerror="this.remove()">
             </div>
-            <div class="footer-member-info">
-              <strong>Yuritzi Reyes Gonsalez</strong>
-            </div>
+            <h3>Yuritzi Reyes Gonsalez</h3>
           </article>
-
-          <article class="footer-member-card">
-            <div class="footer-member-avatar" data-initials="JC">
+          <article class="member reveal" style="--d:.24s">
+            <div class="avatar" data-initials="JC">
               <img src="assets/jose.jpg" alt="José María Cano Cruz" loading="lazy" onerror="this.remove()">
             </div>
-            <div class="footer-member-info">
-              <strong>José María Cano Cruz</strong>
-            </div>
+            <h3>José María Cano Cruz</h3>
           </article>
         </div>
       </div>
+    </section>
 
-    </footer>
-  </div>
+    <!-- ================= PREGUNTAS ================= -->
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="container split split-faq">
+        <header class="reveal">
+          <p class="kicker"><span>08</span> Preguntas frecuentes</p>
+          <h2 id="faq-title">Resolvemos <em>tus dudas.</em></h2>
+          <p class="sub">Si algo no aparece aquí, contacta a soporte institucional de la UTSH.</p>
+        </header>
+
+        <div class="faq reveal" style="--d:.1s">
+          <div class="faq-item">
+            <h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="a1" id="q1">¿Necesito una cuenta para
+                usar la app?<i aria-hidden="true"></i></button></h3>
+            <div class="faq-a" id="a1" role="region" aria-labelledby="q1">
+              <div>
+                <p>Sí. Los alumnos se registran con su matrícula y su correo institucional @utsh.edu.mx, y deben
+                  confirmar el correo que reciben antes de iniciar sesión.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="a2" id="q2">¿Cómo obtengo acceso
+                como docente?<i aria-hidden="true"></i></button></h3>
+            <div class="faq-a" id="a2" role="region" aria-labelledby="q2">
+              <div>
+                <p>Primero crea una cuenta con tu correo institucional. Después, la administración de la app autoriza tu
+                  acceso docente con tu correo y tu clave docente.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="a3" id="q3">¿Puedo solicitar una
+                beca desde la app?<i aria-hidden="true"></i></button></h3>
+            <div class="faq-a" id="a3" role="region" aria-labelledby="q3">
+              <div>
+                <p>No. El módulo de becas es informativo: te muestra convocatorias, requisitos y fechas, y te lleva a la
+                  convocatoria oficial donde se realiza el trámite.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="a4" id="q4">¿Quién puede publicar
+                avisos, eventos y becas?<i aria-hidden="true"></i></button></h3>
+            <div class="faq-a" id="a4" role="region" aria-labelledby="q4">
+              <div>
+                <p>Los avisos los publican docentes autorizados; los eventos y las becas, la administración. Los objetos
+                  perdidos pueden reportarlos alumnos y docentes.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="a5" id="q5">¿Qué hago si olvidé mi
+                contraseña?<i aria-hidden="true"></i></button></h3>
+            <div class="faq-a" id="a5" role="region" aria-labelledby="q5">
+              <div>
+                <p>En la pantalla de inicio de sesión elige «¿Olvidaste tu contraseña?». Recibirás un enlace seguro en tu
+                  correo para crear una nueva.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="a6" id="q6">¿Hay versión para
+                iPhone?<i aria-hidden="true"></i></button></h3>
+            <div class="faq-a" id="a6" role="region" aria-labelledby="q6">
+              <div>
+                <p>Por ahora UTSH Informa está disponible para Android mediante el APK de esta página.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="a7" id="q7">¿Dónde pido ayuda?<i
+                  aria-hidden="true"></i></button></h3>
+            <div class="faq-a" id="a7" role="region" aria-labelledby="q7">
+              <div>
+                <p>Si necesitas ayuda con tu cuenta o con la app, contacta a soporte institucional de la UTSH.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PIE ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-cta reveal">
+        <h2>Tu campus, <em>en tu bolsillo.</em></h2>
+        <a class="btn btn-lime" href="#descargar">Descargar UTSH Informa
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M5 19h14" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-bar">
+        <a class="brand" href="#inicio">
+          <img src="assets/logo_utsh.jpg" alt="" width="36" height="36">
+          <span>UTSH <em>Informa</em></span>
+        </a>
+        <p>Universidad Tecnológica de la Sierra Hidalguense · Proyecto universitario · Disponible para Android.</p>
+        <a class="to-top" href="#inicio" aria-label="Volver arriba">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5m-6 6 6-6 6 6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const doc = document, root = doc.documentElement;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const $ = (s, c = doc) => c.querySelector(s);
+      const $$ = (s, c = doc) => [...c.querySelectorAll(s)];
+
+      /* Entrada del hero */
+      requestAnimationFrame(() => requestAnimationFrame(() => doc.body.classList.add('loaded')));
+
+      /* Aparición al hacer scroll */
+      const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
+      }, { threshold: .15, rootMargin: '0px 0px -6% 0px' }) : null;
+      $$('.reveal, .steps').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
+
+      /* Contadores animados */
+      const counters = $$('[data-count]');
+      const runCounter = (el) => {
+        const end = +el.dataset.count;
+        if (reduce) { el.textContent = end; return; }
+        const t0 = performance.now(), dur = 1400;
+        const tick = (t) => {
+          const p = Math.min((t - t0) / dur, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = 0;
+        requestAnimationFrame(tick);
+      };
+      if (io) {
+        const cio = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); } });
+        }, { threshold: .6 });
+        counters.forEach((c) => cio.observe(c));
+      }
+
+      /* Barra de progreso, menú con sombra y parallax */
+      const bar = $('#progress-bar'), nav = $('.nav'), img = $('#stage-img');
+      let ticking = false;
+      const onScroll = () => {
+        const y = window.scrollY, max = root.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+        nav.classList.toggle('is-scrolled', y > 24);
+        if (img && !reduce && y < window.innerHeight * 1.2) img.style.setProperty('--py', `${y * .06}px`);
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+      onScroll();
+
+      /* Enlace activo según la sección visible */
+      const links = $$('.nav-links a');
+      const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      if ('IntersectionObserver' in window) {
+        const sio = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            links.forEach((a) => a.classList.remove('is-active'));
+            const a = map.get(e.target.id); if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        map.forEach((_, id) => { const s = doc.getElementById(id); if (s) sio.observe(s); });
+      }
+
+      /* Menú móvil */
+      const toggle = $('#nav-toggle'), menu = $('#nav-links');
+      const closeMenu = () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Abrir menú'); };
+      toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      });
+      links.forEach((a) => a.addEventListener('click', closeMenu));
+      doc.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+      /* Luz que sigue al cursor en las tarjetas */
+      $$('.card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+
+      /* Pestañas de perfiles */
+      const tabs = $$('.tab'), panels = $$('.panel');
+      const select = (tab, focus) => {
+        tabs.forEach((t) => { const on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+        panels.forEach((p) => { const on = p.id === tab.getAttribute('aria-controls'); p.hidden = !on; p.classList.toggle('is-active', on); });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t));
+        t.addEventListener('keydown', (e) => {
+          const k = e.key; if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(k)) return;
+          e.preventDefault();
+          const n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' || k === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length;
+          select(tabs[n], true);
+        });
+      });
+
+      /* Preguntas frecuentes */
+      $$('.faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          $$('.faq-q').forEach((b) => { b.setAttribute('aria-expanded', 'false'); b.closest('.faq-item').classList.remove('is-open'); });
+          btn.setAttribute('aria-expanded', String(!open));
+          btn.closest('.faq-item').classList.toggle('is-open', !open);
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
