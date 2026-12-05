@@ -1666,7 +1666,6 @@ h2 em {
 
 /* Pantallas muy grandes: contenido centrado y sin estirarse */
 @media (min-width: 1600px) {
-
   .section,
   .page-footer {
     max-width: 1240px;
@@ -1696,6 +1695,63 @@ h2 em {
     max-width: 100px;
   }
 }
+
+
+/* =========================================================
+   FONDO: la foto solo en la zona de bienvenida/descarga.
+   Después, un solo color liso.
+   ========================================================= */
+:root {
+  --page-bg: #064c32;
+}
+
+body {
+  background: var(--page-bg);
+}
+
+.hero-zone {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-zone .campus-bg,
+.hero-zone .color-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* Difuminado suave al final de la foto para unirla con el color de fondo */
+.hero-zone::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(70px, 9vw, 140px);
+  background: linear-gradient(180deg, rgba(6, 76, 50, 0), var(--page-bg));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.content-zone {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 6px clamp(18px, 3vw, 50px) 28px;
+}
+
+@media (max-width: 710px) {
+  .hero-zone .color-overlay {
+    background: linear-gradient(180deg, rgba(0, 21, 12, .09) 0%, rgba(0, 25, 17, .08) 21%, rgba(6, 76, 50, .97) 32%, var(--page-bg) 100%);
+  }
+
+  .content-zone {
+    padding: 0 14px 22px;
+  }
+}
+
 
 /* Integrantes en una sola fila: círculo grande arriba y nombre abajo */
 .footer-team-section {
@@ -1822,5 +1878,50 @@ h2 em {
     width: 84px;
     height: 84px;
     flex-basis: 84px;
+  }
+}
+
+
+/* =========================================================
+   MISMO ANCHO PARA TODOS LOS CONTENEDORES
+   Todas las secciones y el pie ocupan el ancho completo del
+   contenido (igual que la tarjeta de bienvenida), y se adaptan
+   a cada tamaño de pantalla.
+   ========================================================= */
+.section,
+.page-footer {
+  max-width: none;
+  width: 100%;
+}
+
+.section-head {
+  display: block;
+  width: 100%;
+}
+
+.section-lead {
+  max-width: 1000px;
+}
+
+.install-list {
+  max-width: none;
+}
+
+@media (min-width: 1600px) {
+
+  .section,
+  .page-footer {
+    max-width: none;
+  }
+}
+
+/* Los títulos de módulos y detalles quedan alineados con el texto de las demás tarjetas */
+.section-head {
+  padding: 18px clamp(24px, 3.2vw, 46px) 6px;
+}
+
+@media (max-width: 710px) {
+  .section-head {
+    padding: 14px 18px 2px;
   }
 }
